@@ -210,7 +210,7 @@ async fn temporal_sdk_activity_exhaustion_preserves_successful_page_artifacts() 
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let worker_options = WorkerOptions::new("ocr-temporal-durable-postgres")
         .register_workflow::<DurableDocumentWorkflow>()
         .unwrap()

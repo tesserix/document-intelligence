@@ -20,13 +20,14 @@ use ocr_service::{
 };
 use ocr_store::{CommitResultOutcome, PgJobStore};
 use serde::{Deserialize, Deserializer, Serialize};
+use temporalio_client::WorkflowIdReusePolicy;
 use temporalio_client::{
     errors::{WorkflowInteractionError, WorkflowStartError},
     Client, RpcOptions, UntypedWorkflow, WorkflowCancelOptions, WorkflowStartOptions,
 };
 use temporalio_common::error::ApplicationFailure;
 use temporalio_common::worker::WorkerDeploymentOptions;
-use temporalio_common::{protos::temporal::api::enums::v1::WorkflowIdReusePolicy, RetryPolicy};
+use temporalio_common::RetryPolicy;
 use temporalio_macros::{activities, workflow, workflow_methods};
 use temporalio_sdk::{
     activities::{ActivityContext, ActivityError},

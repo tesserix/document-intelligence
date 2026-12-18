@@ -188,7 +188,7 @@ async fn fifty_one_pages_continue_as_new_and_replay() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let worker_options = WorkerOptions::new("ocr-temporal-qualification")
         .register_workflow::<OcrDocumentWorkflow>()
         .unwrap()
@@ -253,7 +253,7 @@ async fn durable_runner_activity_continues_as_new_and_replays_without_document_c
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let worker_options = WorkerOptions::new("ocr-temporal-durable")
         .register_workflow::<DurableDocumentWorkflow>()
         .unwrap()
@@ -324,7 +324,7 @@ async fn cancellation_during_page_activity_stops_following_pages() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let started = Arc::new(tokio::sync::Notify::new());
     let worker_options = WorkerOptions::new("ocr-temporal-cancellation")
         .register_workflow::<OcrDocumentWorkflow>()
@@ -421,7 +421,7 @@ async fn activity_worker_process_loss_retries_only_the_incomplete_page() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let task_queue = "ocr-temporal-process-loss";
     let worker_options = WorkerOptions::new(task_queue)
         .deployment_options(qualification_deployment_options())
@@ -527,7 +527,7 @@ async fn cancellation_before_start_and_after_completion_is_idempotent() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let task_queue = "ocr-temporal-cancel-boundaries";
     let workflow_id = "ocr-temporal-qualification-cancel-boundaries";
     let worker_options = WorkerOptions::new(task_queue)
@@ -608,7 +608,7 @@ async fn current_deployment_routes_a_versioned_qualified_workflow() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let task_queue = "ocr-temporal-versioned-qualification";
     let worker_options = WorkerOptions::new(task_queue)
         .deployment_options(qualification_versioned_deployment_options("v1"))
@@ -667,7 +667,7 @@ async fn cancellation_after_continue_as_new_stops_the_second_run() {
     )
     .await
     .unwrap();
-    let runtime = Runtime::new_assume_tokio(Default::default()).unwrap();
+    let runtime = Runtime::from_current_tokio(Default::default()).unwrap();
     let task_queue = "ocr-temporal-cancel-second-run";
     let workflow_id = "ocr-temporal-qualification-cancel-second-run";
     let page_51_started = Arc::new(tokio::sync::Notify::new());
