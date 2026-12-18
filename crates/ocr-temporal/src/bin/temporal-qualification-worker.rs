@@ -69,7 +69,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     )
     .await?;
     let client = Client::new(connection, ClientOptions::new("default").build())?;
-    let runtime = Runtime::new_assume_tokio(Default::default())?;
+    let runtime = Runtime::from_current_tokio(Default::default())?;
     let worker_options = WorkerOptions::new(task_queue)
         .deployment_options(qualification_deployment_options())
         .register_activities(activities)

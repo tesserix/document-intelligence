@@ -12,7 +12,7 @@ Pages without a text layer, such as photos, are read by Document AI when `DOCUME
 
 ## Build and local startup check
 
-Install Docker with BuildKit, Git, and (for source tests) Rust 1.94, a C/C++
+Install Docker with BuildKit, Git, and (for source tests) Rust 1.95 or newer, a C/C++
 compiler, pkg-config, protoc and Poppler (`pdftotext`). Clone this repository and select a reviewed
 release tag or commit. Build both images:
 

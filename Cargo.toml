@@ -6,7 +6,7 @@ resolver = "2"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-rust-version = "1.94"
+rust-version = "1.95"
 
 [workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }
@@ -47,10 +47,10 @@ url = "2.5"
 lopdf = { version = "0.44", default-features = false }
 quick-xml = { version = "0.41", features = ["serialize"] }
 tiff = "0.11.3"
-temporalio-client = { version = "=0.8.0", default-features = false }
-temporalio-common = { version = "=0.8.0", default-features = false, features = ["serde_serialize"] }
-temporalio-macros = "=0.8.0"
-temporalio-sdk = { version = "=0.8.0", default-features = false }
-temporalio-workflow = "=0.8.0"
+temporalio-client = { version = "=1.4.0", default-features = false }
+temporalio-common = { version = "=1.4.0", default-features = false, features = ["serde_serialize"] }
+temporalio-macros = "=1.4.0"
+temporalio-sdk = { version = "=1.4.0", default-features = false }
+temporalio-workflow = "=1.4.0"
 fred = { version = "=10.1.0", default-features = false, features = ["enable-rustls", "i-keys"] }
 unicode-normalization = "0.1"

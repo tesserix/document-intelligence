@@ -1,5 +1,5 @@
-ARG RUST_BUILDER=rust:1.94-slim-bookworm@sha256:cf9dd0ec73e75f827fe59123fff9dc65af1a1c8363c3c31ee8d7f8ad0b6a5fb2
-ARG TESSERIX_RUNTIME=gcr.io/distroless/cc-debian13:nonroot@sha256:e792ab3d241a468a4fd7519ddbbebe66b49b5f365771716ea688ad40b6c6f1c2
+ARG RUST_BUILDER=rust:1.97-slim-bookworm@sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3
+ARG TESSERIX_RUNTIME=gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 
 FROM ${RUST_BUILDER} AS build
 WORKDIR /src
@@ -10,11 +10,11 @@ RUN --mount=type=cache,id=document-intelligence-parser-registry,target=/usr/loca
     cargo build --locked --release -p ocr-parser-sandbox --bin ocr-parser-sandbox \
     && mkdir -p /out && cp /src/target/release/ocr-parser-sandbox /out/ocr-parser-sandbox
 
-FROM debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f AS init
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS init
 RUN apt-get update && apt-get install --no-install-recommends -y tini \
     && rm -rf /var/lib/apt/lists/*
 
-FROM debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f AS native-text
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS native-text
 COPY ci/install-native-text.sh /tmp/install-native-text.sh
 RUN sh /tmp/install-native-text.sh
 

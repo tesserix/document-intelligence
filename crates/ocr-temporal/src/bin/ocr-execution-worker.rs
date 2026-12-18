@@ -135,7 +135,7 @@ async fn run() -> Result<()> {
     let task_queue = required("TEMPORAL_TASK_QUEUE")?;
     let worker_id = required("WORKER_ID")?;
     let client = temporal_client(&required("TEMPORAL_TARGET")?, namespace, &worker_id).await?;
-    let runtime = Runtime::new_assume_tokio(Default::default())?;
+    let runtime = Runtime::from_current_tokio(Default::default())?;
     let worker_options = WorkerOptions::new(task_queue.clone())
         .register_workflow::<DurableDocumentWorkflow>()
         .context("durable OCR workflow registration failed")?
